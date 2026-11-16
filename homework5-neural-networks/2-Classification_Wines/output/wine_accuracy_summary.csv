@@ -1,0 +1,10 @@
+metric,value
+samples,178
+features,12
+classes,3
+train_samples,140
+test_samples,38
+accuracy_min,0.8947368
+accuracy_max,1.0
+accuracy_final,1.0
+accuracy_values,"0.8947,0.9211,0.9474,0.9737,1.0000"
