@@ -1,0 +1,110 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795414838.564589   34000 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795414841.495594   34000 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:From D:\forcollege\bigdata\lesson6-work\fixed\2-mnist-alt\mnist.py:17: The name tf.disable_v2_behavior is deprecated. Please use tf.compat.v1.disable_v2_behavior instead.
+
+WARNING:tensorflow:From C:\Users\17945\AppData\Local\Programs\Python\Python313\Lib\site-packages\tensorflow\python\compat\v2_compat.py:98: disable_resource_variables (from tensorflow.python.ops.resource_variables_toggle) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+WARNING:tensorflow:From D:\forcollege\bigdata\lesson6-work\fixed\2-mnist-alt\mnist.py:85: The name tf.nn.max_pool is deprecated. Please use tf.nn.max_pool2d instead.
+
+WARNING:tensorflow:From C:\Users\17945\AppData\Local\Programs\Python\Python313\Lib\site-packages\tensorflow\python\util\dispatch.py:1264: calling dropout (from tensorflow.python.ops.nn_ops) with keep_prob is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `rate` instead of `keep_prob`. Rate should be set to `rate = 1 - keep_prob`.
+WARNING:tensorflow:From C:\Users\17945\AppData\Local\Programs\Python\Python313\Lib\site-packages\tensorflow\python\util\dispatch.py:1264: softmax_cross_entropy_with_logits (from tensorflow.python.ops.nn_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+
+Future major versions of TensorFlow will allow gradients to flow
+into the labels input on backprop by default.
+
+See `tf.nn.softmax_cross_entropy_with_logits_v2`.
+
+WARNING:tensorflow:From D:\forcollege\bigdata\lesson6-work\fixed\2-mnist-alt\mnist.py:123: The name tf.train.AdamOptimizer is deprecated. Please use tf.compat.v1.train.AdamOptimizer instead.
+
+I0000 00:00:1795414846.245229   34000 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+I0000 00:00:1795414846.256006   34000 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+训练集: (60000, 784) 测试集: (10000, 784)
+Iter 1280, Minibatch Loss= 1.957006, Training Accuracy= 0.31250
+Iter 2560, Minibatch Loss= 1.899250, Training Accuracy= 0.51562
+Iter 3840, Minibatch Loss= 1.233065, Training Accuracy= 0.78125
+Iter 5120, Minibatch Loss= 0.537729, Training Accuracy= 0.92969
+Iter 6400, Minibatch Loss= 0.366274, Training Accuracy= 0.92188
+Iter 7680, Minibatch Loss= 0.331883, Training Accuracy= 0.90625
+Iter 8960, Minibatch Loss= 0.367475, Training Accuracy= 0.91406
+Iter 10240, Minibatch Loss= 0.290533, Training Accuracy= 0.92188
+Iter 11520, Minibatch Loss= 0.240148, Training Accuracy= 0.93750
+Iter 12800, Minibatch Loss= 0.213497, Training Accuracy= 0.93750
+Iter 14080, Minibatch Loss= 0.189831, Training Accuracy= 0.96094
+Iter 15360, Minibatch Loss= 0.245477, Training Accuracy= 0.92969
+Iter 16640, Minibatch Loss= 0.167342, Training Accuracy= 0.95312
+Iter 17920, Minibatch Loss= 0.202375, Training Accuracy= 0.95312
+Iter 19200, Minibatch Loss= 0.270756, Training Accuracy= 0.90625
+Iter 20480, Minibatch Loss= 0.201428, Training Accuracy= 0.94531
+Iter 21760, Minibatch Loss= 0.062930, Training Accuracy= 0.99219
+Iter 23040, Minibatch Loss= 0.148580, Training Accuracy= 0.96094
+Iter 24320, Minibatch Loss= 0.156678, Training Accuracy= 0.96094
+Iter 25600, Minibatch Loss= 0.093882, Training Accuracy= 0.98438
+Iter 26880, Minibatch Loss= 0.118328, Training Accuracy= 0.96875
+Iter 28160, Minibatch Loss= 0.107797, Training Accuracy= 0.96875
+Iter 29440, Minibatch Loss= 0.123434, Training Accuracy= 0.96094
+Iter 30720, Minibatch Loss= 0.176889, Training Accuracy= 0.92969
+Iter 32000, Minibatch Loss= 0.123365, Training Accuracy= 0.97656
+Iter 33280, Minibatch Loss= 0.123574, Training Accuracy= 0.96094
+Iter 34560, Minibatch Loss= 0.088529, Training Accuracy= 0.97656
+Iter 35840, Minibatch Loss= 0.067341, Training Accuracy= 0.97656
+Iter 37120, Minibatch Loss= 0.076690, Training Accuracy= 0.97656
+Iter 38400, Minibatch Loss= 0.131978, Training Accuracy= 0.95312
+Iter 39680, Minibatch Loss= 0.088005, Training Accuracy= 0.96875
+Iter 40960, Minibatch Loss= 0.159807, Training Accuracy= 0.94531
+Iter 42240, Minibatch Loss= 0.080994, Training Accuracy= 0.97656
+Iter 43520, Minibatch Loss= 0.118998, Training Accuracy= 0.93750
+Iter 44800, Minibatch Loss= 0.079366, Training Accuracy= 0.96875
+Iter 46080, Minibatch Loss= 0.101246, Training Accuracy= 0.96875
+Iter 47360, Minibatch Loss= 0.170278, Training Accuracy= 0.96875
+Iter 48640, Minibatch Loss= 0.069433, Training Accuracy= 0.98438
+Iter 49920, Minibatch Loss= 0.050860, Training Accuracy= 0.98438
+Iter 51200, Minibatch Loss= 0.053527, Training Accuracy= 0.98438
+Iter 52480, Minibatch Loss= 0.060156, Training Accuracy= 0.96875
+Iter 53760, Minibatch Loss= 0.076006, Training Accuracy= 0.96875
+Iter 55040, Minibatch Loss= 0.046064, Training Accuracy= 0.98438
+Iter 56320, Minibatch Loss= 0.068567, Training Accuracy= 0.96875
+Iter 57600, Minibatch Loss= 0.013517, Training Accuracy= 1.00000
+Iter 58880, Minibatch Loss= 0.103736, Training Accuracy= 0.96094
+Iter 60160, Minibatch Loss= 0.126161, Training Accuracy= 0.98438
+Iter 61440, Minibatch Loss= 0.020040, Training Accuracy= 1.00000
+Iter 62720, Minibatch Loss= 0.035534, Training Accuracy= 0.99219
+Iter 64000, Minibatch Loss= 0.070714, Training Accuracy= 0.97656
+Iter 65280, Minibatch Loss= 0.044988, Training Accuracy= 0.98438
+Iter 66560, Minibatch Loss= 0.099067, Training Accuracy= 0.96094
+Iter 67840, Minibatch Loss= 0.047022, Training Accuracy= 0.98438
+Iter 69120, Minibatch Loss= 0.078267, Training Accuracy= 0.97656
+Iter 70400, Minibatch Loss= 0.051140, Training Accuracy= 0.96875
+Iter 71680, Minibatch Loss= 0.030232, Training Accuracy= 0.99219
+Iter 72960, Minibatch Loss= 0.100429, Training Accuracy= 0.97656
+Iter 74240, Minibatch Loss= 0.055842, Training Accuracy= 0.98438
+Iter 75520, Minibatch Loss= 0.054620, Training Accuracy= 0.99219
+Iter 76800, Minibatch Loss= 0.044000, Training Accuracy= 0.98438
+Iter 78080, Minibatch Loss= 0.079092, Training Accuracy= 0.97656
+Iter 79360, Minibatch Loss= 0.056673, Training Accuracy= 0.96875
+Iter 80640, Minibatch Loss= 0.026661, Training Accuracy= 0.99219
+Iter 81920, Minibatch Loss= 0.034052, Training Accuracy= 0.98438
+Iter 83200, Minibatch Loss= 0.108901, Training Accuracy= 0.95312
+Iter 84480, Minibatch Loss= 0.151554, Training Accuracy= 0.96094
+Iter 85760, Minibatch Loss= 0.064320, Training Accuracy= 0.98438
+Iter 87040, Minibatch Loss= 0.077463, Training Accuracy= 0.97656
+Iter 88320, Minibatch Loss= 0.035677, Training Accuracy= 0.98438
+Iter 89600, Minibatch Loss= 0.051480, Training Accuracy= 0.98438
+Iter 90880, Minibatch Loss= 0.025285, Training Accuracy= 0.99219
+Iter 92160, Minibatch Loss= 0.027500, Training Accuracy= 1.00000
+Iter 93440, Minibatch Loss= 0.085635, Training Accuracy= 0.98438
+Iter 94720, Minibatch Loss= 0.065671, Training Accuracy= 0.98438
+Iter 96000, Minibatch Loss= 0.031112, Training Accuracy= 0.98438
+Iter 97280, Minibatch Loss= 0.026930, Training Accuracy= 1.00000
+Iter 98560, Minibatch Loss= 0.093316, Training Accuracy= 0.98438
+Iter 99840, Minibatch Loss= 0.068042, Training Accuracy= 0.98438
+Optimization Finished!
+Testing Accuracy (前256张): 1.00000
+Testing Accuracy (完整10000张): 0.98410
+图片已保存: output/mnist_idx_curves.png, output/mnist_idx_predictions.png
