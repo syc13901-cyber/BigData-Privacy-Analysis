@@ -1,0 +1,48 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795416606.466743  105164 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795416609.062909  105164 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1795416611.121556  105164 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+构造数据集: (140249, 8)
+Model: "sequential"
++--------------------------------------------------------------------------+
+| Layer (type)                    | Output Shape           |       Param # |
+|---------------------------------+------------------------+---------------|
+| lstm (LSTM)                     | (None, 15, 20)         |         2,160 |
+|---------------------------------+------------------------+---------------|
+| lstm_1 (LSTM)                   | (None, 15, 20)         |         3,280 |
+|---------------------------------+------------------------+---------------|
+| dense (Dense)                   | (None, 15, 2)          |            42 |
++--------------------------------------------------------------------------+
+ Total params: 5,482 (21.41 KB)
+ Trainable params: 5,482 (21.41 KB)
+ Non-trainable params: 0 (0.00 B)
+训练样本序列数: 9985
+Epoch 1/11
+167/167 - 3s - 16ms/step - loss: 0.4179
+Epoch 2/11
+167/167 - 1s - 6ms/step - loss: 0.1922
+Epoch 3/11
+167/167 - 1s - 6ms/step - loss: 0.1399
+Epoch 4/11
+167/167 - 1s - 6ms/step - loss: 0.1119
+Epoch 5/11
+167/167 - 1s - 6ms/step - loss: 0.0949
+Epoch 6/11
+167/167 - 1s - 6ms/step - loss: 0.0855
+Epoch 7/11
+167/167 - 1s - 6ms/step - loss: 0.0805
+Epoch 8/11
+167/167 - 1s - 6ms/step - loss: 0.0778
+Epoch 9/11
+167/167 - 1s - 6ms/step - loss: 0.0762
+Epoch 10/11
+167/167 - 1s - 7ms/step - loss: 0.0752
+Epoch 11/11
+167/167 - 1s - 7ms/step - loss: 0.0745
+保存模型权重：./output/model/lstm2.weights.h5
+预测平均相对误差 MAPE = 13.52%
+预测值样例: pred = 147.34, true = 151.43
+图片已保存: output/lstm_multi_loss.png, output/lstm_multi_prediction.png

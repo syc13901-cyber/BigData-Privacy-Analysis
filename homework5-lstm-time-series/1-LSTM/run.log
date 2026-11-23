@@ -1,0 +1,65 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795414486.910689   59476 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795414493.685060   59476 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1795414499.835323   59476 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+C:\Users\17945\AppData\Local\Programs\Python\Python313\Lib\site-packages\keras\src\layers\rnn\rnn.py:199: UserWarning: Do not pass an `input_shape`/`input_dim` argument to a layer. When using Sequential models, prefer using an `Input(shape)` object as the first layer in the model instead.
+  super().__init__(**kwargs)
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+                Load
+count  140256.000000
+mean      145.332503
+std        48.477976
+min         0.000000
+25%       106.850998
+50%       151.428571
+75%       177.557604
+max       338.218126
+Model: "sequential"
++--------------------------------------------------------------------------+
+| Layer (type)                    | Output Shape           |       Param # |
+|---------------------------------+------------------------+---------------|
+| lstm (LSTM)                     | (None, 5, 50)          |        10,400 |
+|---------------------------------+------------------------+---------------|
+| dropout (Dropout)               | (None, 5, 50)          |             0 |
+|---------------------------------+------------------------+---------------|
+| lstm_1 (LSTM)                   | (None, 200)            |       200,800 |
+|---------------------------------+------------------------+---------------|
+| dropout_1 (Dropout)             | (None, 200)            |             0 |
+|---------------------------------+------------------------+---------------|
+| dense (Dense)                   | (None, 1)              |           201 |
+|---------------------------------+------------------------+---------------|
+| activation (Activation)         | (None, 1)              |             0 |
++--------------------------------------------------------------------------+
+ Total params: 211,401 (825.79 KB)
+ Trainable params: 211,401 (825.79 KB)
+ Non-trainable params: 0 (0.00 B)
+Epoch 1/10
+24/24 - 3s - 123ms/step - loss: 0.0065 - val_loss: 0.0044
+Epoch 2/10
+24/24 - 1s - 30ms/step - loss: 0.0030 - val_loss: 0.0020
+Epoch 3/10
+24/24 - 1s - 42ms/step - loss: 0.0019 - val_loss: 0.0018
+Epoch 4/10
+24/24 - 1s - 46ms/step - loss: 0.0019 - val_loss: 0.0017
+Epoch 5/10
+24/24 - 1s - 46ms/step - loss: 0.0018 - val_loss: 0.0018
+Epoch 6/10
+24/24 - 1s - 46ms/step - loss: 0.0018 - val_loss: 0.0017
+Epoch 7/10
+24/24 - 1s - 46ms/step - loss: 0.0018 - val_loss: 0.0017
+Epoch 8/10
+24/24 - 1s - 47ms/step - loss: 0.0018 - val_loss: 0.0017
+Epoch 9/10
+24/24 - 1s - 46ms/step - loss: 0.0018 - val_loss: 0.0017
+Epoch 10/10
+24/24 - 1s - 46ms/step - loss: 0.0018 - val_loss: 0.0017
+
+[1m 1/32[0m [37m©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•[0m [1m9s[0m 302ms/step
+[1m14/32[0m [32m©•©•©•©•©•©•©•©•[0m[37m©•©•©•©•©•©•©•©•©•©•©•©•[0m [1m0s[0m 4ms/step  
+[1m27/32[0m [32m©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•[0m[37m©•©•©•©•[0m [1m0s[0m 4ms/step
+[1m32/32[0m [32m©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•[0m[37m[0m [1m0s[0m 13ms/step
+[1m32/32[0m [32m©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•©•[0m[37m[0m [1m1s[0m 14ms/step
+≤‚ ‘ºØ RMSE = 13.8598, MAE = 10.6414, MAPE = 8.57%
+Õº∆¨“—±£¥Ê: output/load_raw.png, load_normalized.png, load_prediction.png, load_loss.png
