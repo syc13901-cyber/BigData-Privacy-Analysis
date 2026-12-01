@@ -8,6 +8,12 @@
 | [第 1 次作业](homework1-kmeans-clustering/) | 数据聚类（K-means） | TensorFlow 图模式手写 K-means、TF2 兼容移植、SSE/轮廓系数/ARI 评估 | 14 轮收敛，轮廓系数 0.6119，ARI 0.9733 | 2026-10-19 |
 | [第 4 次作业](homework4-linear-logistic-regression/) | 线性回归与逻辑斯特回归 | NumPy 梯度下降、TF compat 兼容、Keras 线性回归、scipy 逻辑回归、正则化 | 波士顿房价 R²=0.6875；录取分类 89.00%；λ=0/1/100 → 91.53%/83.05%/61.02% | 2026-11-08 |
 | [第 5 次作业](homework5-neural-networks/) | BP 神经网络与 TensorFlow 基础 | 手写 BP、TF1→TF2 兼容、非线性回归、Wine softmax 分类 | BP 误差 0.4960→1.81×10⁻⁵；回归代价约 0.03（噪声下限 0.0242）；Wine 末轮 100% | 2026-11-16 |
+| [第四次作业](homework4-cnn-image-classification/) | 卷积神经网络图像分类 | TF1 兼容迁移、手写 L2 正则、idx 数据解析、CIFAR-10 官方教程修复 | MNIST-PNG 98.67%、MNIST-idx 98.41%、CIFAR-10 2000 步 70.0% | 2026-11-23 |
+| [第五次作业](homework5-lstm-time-series/) | LSTM 时间序列预测 | contrib/Keras1 迁移至 tf.keras、多输入多输出 LSTM、正弦波回归 | 电力负荷 MAPE 8.57%、多输出 MAPE 13.52%、sin RMSE 0.148 | 2026-11-23 |
+
+> 注：作业编号沿用每次提交时的官方编号。课程不同阶段的编号有调整：线性回归与
+> 逻辑斯特回归提交时为"第 4 次作业"；BP 神经网络提交时为"第 5 次作业"；其后
+> 的 CNN、LSTM 分别编号"第四次""第五次"。第 2、3 次作业无代码留存。
 
 ## 目录结构
 
@@ -28,16 +34,29 @@
 │   ├── 1-Nonlinear/                     TensorFlow 非线性回归（compat 版）
 │   ├── 2-Classification_Wines/          Wine 三分类（softmax 回归）
 │   └── images/                          终端运行截图
+├── homework4-cnn-image-classification/  第四次作业：CNN 图像分类
+│   ├── 1-mnist/                         MNIST PNG 数据集版本（LeNet 变体）
+│   ├── 2-mnist-alt/                     MNIST 原始 idx 数据版本
+│   ├── 3-cifar/                         CIFAR-10 官方教程修复版（含 2000 步检查点）
+│   └── tools/                           实验报告生成辅助脚本
+├── homework5-lstm-time-series/          第五次作业：LSTM 时间序列预测
+│   ├── 1-LSTM/                          电力负荷单变量单步预测
+│   ├── 2-new-LSTM/                      6 维输入 → 2 维多步输出预测
+│   ├── 3-lstm-sin/                      正弦波序列回归
+│   └── tools/                           实验报告生成辅助脚本
 └── LICENSE                              MIT
 ```
 
 ## 环境要求
 
 - 第 1、4 次作业：Python 3.13+、TensorFlow 2.21 (CPU)、scikit-learn、numpy、pandas、scipy、matplotlib
-- 第 5 次作业：Python 3.9.6、TensorFlow 2.9.3（`tf.compat.v1`）、NumPy 1.26.4、
+- 第 5 次作业（BP）：Python 3.9.6、TensorFlow 2.9.3（`tf.compat.v1`）、NumPy 1.26.4、
   protobuf 3.19.6、pandas、scikit-learn、matplotlib（详见该目录 README）
-- 数据文件（`data1.txt`、`data2.txt`、`boston.csv`、`wine.csv`）与聚类/回归的随机数据均随仓库
-  或由脚本生成，无需手动下载
+- 第四次作业（CNN）：Python 3.13、TensorFlow 2.21 (CPU)、numpy、scikit-image、matplotlib
+- 第五次作业（LSTM）：Python 3.13、TensorFlow 2.21 (Keras 3)、pandas、numpy、matplotlib
+- 数据文件（`data1.txt`、`data2.txt`、`boston.csv`、`wine.csv`、`elec_load.csv`）与
+  聚类/回归的随机数据均随仓库或由脚本生成；MNIST/CIFAR-10 数据集体积大且可公开获取，
+  未入库，获取方式见各任务 README
 
 ## 运行方式
 
@@ -57,7 +76,7 @@ python 4-LogisticRegression-reference/LogisticRegression.py
 python 5-LogisticRegression-extended/logistic_regression_2.py
 ```
 
-第 5 次作业：
+第 5 次作业（BP 神经网络）：
 
 ```bash
 cd homework5-neural-networks
@@ -66,15 +85,35 @@ cd 1-Nonlinear && MPLBACKEND=Agg python Nonlinear.py
 cd ../2-Classification_Wines && python 2-Classification_Wines.py
 ```
 
+第四次作业（CNN，数据集需按各自 README 准备）：
+
+```bash
+cd homework4-cnn-image-classification
+python 1-mnist/1-mnist.py
+python 2-mnist-alt/mnist.py
+python 3-cifar/cifar10_train.py && python 3-cifar/cifar10_eval.py
+```
+
+第五次作业（LSTM，数据文件随目录提供）：
+
+```bash
+cd homework5-lstm-time-series
+python 1-LSTM/LSTM_time_series.py
+python 2-new-LSTM/lstm_multi.py
+python 3-lstm-sin/lstm_sin.py
+```
+
 无界面环境请在运行前设置 `MPLBACKEND=Agg`。
 
 ## 说明
 
-- 课程提供的原始示例代码基于 TensorFlow 1.x 编写。第 1、4 次作业在
-  TF 2.21 / Python 3.13 环境下修复；第 5 次作业在 Python 3.9 / TF 2.9.3 下
-  使用 `tf.compat.v1` 运行。各作业 README 中记录了每个实验的**原代码问题
+- 课程提供的原始示例代码基于 TensorFlow 1.x 编写。第 1、4 次作业与 CNN、LSTM
+  作业在 TF 2.21 / Python 3.13 环境下修复；BP 神经网络作业在 Python 3.9 / TF 2.9.3
+  下使用 `tf.compat.v1` 运行。各作业 README 中记录了每个实验的**原代码问题
   分析与修改说明**，实测数值均来自实际运行结果。
 - 目录名由课程原始目录重命名为 ASCII 形式（如 `3-LogisticRegression-分类` →
   `3-LogisticRegression-classification`），便于跨平台克隆。
-- `homework4/.../tools/make_report.py` 用于生成提交给课程的 docx 报告，报告
-  文档本身不入库，脚本内个人信息以占位符代替。
+- `tools/make_report*.py` 用于生成提交给课程的 docx 报告，报告文档本身不入库，
+  脚本内个人信息以占位符代替。
+- 训练产物随仓库保留以便复现评估：CIFAR-10 检查点 `model.ckpt-2000`（约 8.5 MB）、
+  LSTM 权重 `lstm2.weights.h5`（约 95 KB）。
