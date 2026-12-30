@@ -20,6 +20,7 @@
 | `CH3_kmeans_tf2.py` | 最小兼容移植版：改用 `tensorflow.compat.v1` 并 `tf.disable_v2_behavior()` 关闭 v2 行为；`samples_generator` 导入改为 `sklearn.datasets`。算法与输出与原版完全一致 |
 | `CH3_kmeans_report.py` | 提交版（在移植版基础上的算法改进，见下） |
 | `images/` | 实际运行的输出图（`kmeans1-8.png` 为移植版逐轮聚类过程，`kmeans_result.png` 为提交版汇总图） |
+| `report/` | 第 1 次作业提交报告（PDF 与 DOCX） |
 
 ### 提交版相对移植版的改进
 

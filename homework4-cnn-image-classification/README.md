@@ -36,8 +36,9 @@ python 3-cifar/predict_samples.py   # 加载 train_out/model.ckpt-2000 生成预
 - `3-cifar/cifar10_loss_log.csv`：实验 3 每步损失记录（损失曲线数据源）
 - `3-cifar/train_out/`：2000 步训练后的检查点（`model.ckpt-2000`，约 8.5 MB，
   可直接用于 `cifar10_eval.py` / `predict_samples.py` 复现评估）
+- `report/第4次作业-卷积神经网络图像分类-陈思妍.docx`：提交的作业报告
 - `tools/make_report4.py`：生成提交给课程的 docx 实验报告辅助脚本
-  （报告文档本身不入库；姓名/学号已用占位符代替）
+  （姓名/学号已用占位符代替）
 - 数据集（MNIST PNG/idx、CIFAR-10）体积大且可公开获取，未入库
 
 ## 环境

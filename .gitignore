@@ -12,9 +12,7 @@ logs/
 events.out.tfevents.*
 *.pbtxt
 
-# 课程报告与个人交付物（不入库）
-*.docx
-*.pdf
+# 课程资料压缩包（原始资料不入库；本人报告与项目文档随仓库提供）
 *.rar
 *.zip
 

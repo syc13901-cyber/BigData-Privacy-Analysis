@@ -30,8 +30,9 @@ python 3-lstm-sin/lstm_sin.py       # 正弦波序列回归
 - `*/output/`：实际运行输出的数据预览、归一化、损失曲线与预测对比图
 - `*/run.log`：三个实验的完整训练日志（含最终 MAPE/RMSE 指标）
 - `2-new-LSTM/output/model/lstm2.weights.h5`：实验 2 训练完成的模型权重（约 95 KB）
+- `report/第5次作业-基于LSTM的时间序列预测-陈思妍.docx`：提交的作业报告
 - `tools/make_report5.py`：生成提交给课程的 docx 实验报告辅助脚本
-  （报告文档本身不入库；姓名/学号已用占位符代替）
+  （姓名/学号已用占位符代替）
 
 ## 环境
 

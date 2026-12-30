@@ -34,8 +34,9 @@ python 5-LogisticRegression-extended/logistic_regression_2.py    # 多项式+正
 ## 文件说明
 
 - `*/output/`、`1-Univariate_Regression/myimages/`：实际运行输出的结果图
+- `report/第2次作业-线性回归与逻辑斯特回归-陈思妍.pdf`：提交的作业报告
 - `tools/make_report.py`：生成提交给课程的 docx 实验报告的辅助脚本
-  （报告文档本身不入库；脚本内姓名/学号已用占位符代替）
+  （脚本内姓名/学号已用占位符代替）
 - 实验 1 的 TF 训练日志（`logs/`）为 TensorBoard 事件文件，体积大且可再生，未入库
 
 ## 环境
