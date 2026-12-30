@@ -12,6 +12,10 @@ import matplotlib
 matplotlib.use('Agg')          # 【新增】无界面环境绘图
 import matplotlib.pyplot as plt
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 # Size of the points dataset.
 m = 20
 

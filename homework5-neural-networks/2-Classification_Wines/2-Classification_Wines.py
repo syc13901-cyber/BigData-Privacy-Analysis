@@ -4,6 +4,10 @@ sess = tf.InteractiveSession()
 import pandas as pd
 from sklearn.utils import shuffle
 from sklearn import preprocessing
+
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 flags = tf.app.flags
 FLAGS = flags.FLAGS
 df = pd.read_csv("data/wine.csv", header=0)

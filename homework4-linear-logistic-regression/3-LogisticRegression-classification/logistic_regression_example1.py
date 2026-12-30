@@ -15,6 +15,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from scipy.optimize import minimize
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 os.makedirs('output', exist_ok=True)
 
 def loaddata(file, delimeter):

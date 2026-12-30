@@ -2,6 +2,10 @@
 import random
 import math
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 #
 #   参数解释：
 #   "pd_" ：偏导的前缀

@@ -16,6 +16,17 @@ events.out.tfevents.*
 *.rar
 *.zip
 
+# 由 homework4-cnn-image-classification/prepare_data.py 生成的数据（可由 final-project/data 重建）
+homework4-cnn-image-classification/1-mnist/mnist/
+homework4-cnn-image-classification/2-mnist-alt/MNISTdata/
+homework4-cnn-image-classification/3-cifar/cifar10_data/
+homework4-cnn-image-classification/3-cifar/eval_out/
+
+# 由各作业 tools/make_report*.py 生成的占位报告
+homework4-linear-logistic-regression/report/generated/
+homework4-cnn-image-classification/report/generated/
+homework5-lstm-time-series/report/generated/
+
 # 系统杂项
 Thumbs.db
 .DS_Store

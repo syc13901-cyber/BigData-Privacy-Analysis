@@ -14,6 +14,8 @@ TensorFlow 2.21（Keras 3）+ Python 3.13 环境下完成问题分析与重写�
 
 ## 目录结构与运行
 
+脚本会自动切换到自身目录，以下命令可在任意工作目录执行。
+
 ```bash
 cd homework5-lstm-time-series
 
@@ -32,7 +34,7 @@ python 3-lstm-sin/lstm_sin.py       # 正弦波序列回归
 - `2-new-LSTM/output/model/lstm2.weights.h5`：实验 2 训练完成的模型权重（约 95 KB）
 - `report/第5次作业-基于LSTM的时间序列预测-陈思妍.docx`：提交的作业报告
 - `tools/make_report5.py`：生成提交给课程的 docx 实验报告辅助脚本
-  （姓名/学号已用占位符代替）
+  （姓名/学号已用占位符代替，输出到 `report/generated/`）
 
 ## 环境
 

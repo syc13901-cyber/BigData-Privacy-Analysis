@@ -18,6 +18,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'
 np.random.seed(42)
 tf.random.set_seed(42)

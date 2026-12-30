@@ -26,6 +26,10 @@ from sklearn.metrics import silhouette_score, adjusted_rand_score
 
 import tensorflow.compat.v1 as tf
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 tf.disable_v2_behavior()
 
 # ----------------------------- 参数 -----------------------------

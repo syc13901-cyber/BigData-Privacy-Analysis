@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 """快速冒烟测试：跑一个普通模型和一个 DP 模型，检查精度、攻击指标与耗时"""
+import os
 import sys
 import time
 
-sys.path.insert(0, r'D:\forcollege\bigdata\final-project')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from dpguard import experiment as ex
 
 t0 = time.time()
-data, test = ex.load_data(r'D:\forcollege\bigdata\final-project\data\MNIST')
+data, test = ex.load_data(os.path.join(ROOT, 'data', 'MNIST'))
 print('load %.1fs' % (time.time() - t0), flush=True)
 for kind, eps in [('plain', None), ('dp', 8.0)]:
     t = time.time()

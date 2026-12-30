@@ -11,6 +11,10 @@ import matplotlib.pyplot as plt
 
 import cifar10
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 FLAGS = tf.app.flags.FLAGS
 tf.app.flags.DEFINE_string('checkpoint_dir', './train_out',
                            """Directory where to read model checkpoints.""")

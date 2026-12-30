@@ -24,6 +24,10 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 import tensorflow as tf
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 df = pd.read_csv("data/boston.csv", header=0)
 df.columns = [c.strip() for c in df.columns]      # 【修正】列名含空格（如 ' ZN '）
 print(df.describe())

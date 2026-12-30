@@ -18,6 +18,10 @@ matplotlib.use('Agg')                         # 【新增】无界面环境绘�
 import matplotlib.pyplot as plt               # import matplotlib
 import numpy as np                            # import numpy
 import tensorflow.compat.v1 as tf             # 【修改】原为 import tensorflow as tf
+
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 tf.disable_v2_behavior()                      # 【修改】启用 1.x 图模式
 
 np.random.seed(42)                            # 【新增】保证结果可复现

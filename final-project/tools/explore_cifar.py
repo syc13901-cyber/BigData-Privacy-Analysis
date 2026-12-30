@@ -1,13 +1,15 @@
 # -*- coding: utf-8 -*-
 """在 CIFAR-10 上探索训练集规模、模型宽度对攻击强度与 DP 精度的影响"""
+import os
 import sys, time
-sys.path.insert(0, r'D:\forcollege\bigdata\final-project')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from dpguard.data import load_cifar10, make_datasets
 from dpguard.model import MLP, train
 from dpguard.privacy import find_noise_multiplier
 from dpguard.attack import fit_attacks, evaluate_attacks
 
-xtr, ytr, xte, yte = load_cifar10(r'D:\forcollege\bigdata\final-project\data\cifar10')
+xtr, ytr, xte, yte = load_cifar10(os.path.join(ROOT, 'data', 'cifar10'))
 test = (xte, yte)
 
 

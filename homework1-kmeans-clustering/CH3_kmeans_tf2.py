@@ -28,6 +28,10 @@ import matplotlib.pyplot as plt
 
 from sklearn.datasets import make_blobs, make_circles
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 DATA_TYPE = 'blobs'
 N = 200
 # Number of clusters, if we choose circles, only 2 will be enough

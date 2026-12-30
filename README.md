@@ -73,19 +73,22 @@
 
 ## 环境要求
 
-- 第 1、4 次作业：Python 3.13+、TensorFlow 2.21 (CPU)、scikit-learn、numpy、pandas、scipy、matplotlib
+- 第 1、2 次作业（K-means、线性/逻辑回归）：Python 3.13+、TensorFlow 2.21 (CPU)、scikit-learn、numpy、pandas、scipy、matplotlib
 - 第 5 次作业（BP）：Python 3.9.6、TensorFlow 2.9.3（`tf.compat.v1`）、NumPy 1.26.4、
   protobuf 3.19.6、pandas、scikit-learn、matplotlib（详见该目录 README）
-- 第四次作业（CNN）：Python 3.13、TensorFlow 2.21 (CPU)、numpy、scikit-image、matplotlib
+- 第四次作业（CNN）：Python 3.13、TensorFlow 2.21 (CPU)、numpy、scikit-image、Pillow、matplotlib
 - 第五次作业（LSTM）：Python 3.13、TensorFlow 2.21 (Keras 3)、pandas、numpy、matplotlib
 - 期末项目（DPGuard）：Python 3.13、NumPy、SciPy、scikit-learn、matplotlib、pillow、pygments；
   仅需 CPU（详见 [final-project/README.md](final-project/README.md)）
 - 数据文件（`data1.txt`、`data2.txt`、`boston.csv`、`wine.csv`、`elec_load.csv`）与
-  聚类/回归的随机数据均随仓库或由脚本生成；平时作业各目录的 MNIST/CIFAR-10 数据集体积大
-  且可公开获取，未入库（获取方式见各任务 README）；期末项目 `final-project/data/`
-  随仓库提供完整 MNIST 与 CIFAR-10 实验数据
+  聚类/回归的随机数据均随仓库或由脚本生成；期末项目 `final-project/data/` 随仓库提供
+  完整 MNIST 与 CIFAR-10 实验数据。CNN 作业的三套数据集由
+  `homework4-cnn-image-classification/prepare_data.py` 从 `final-project/data/` 离线生成/复制
+  （MNIST PNG 版本由 idx 反色还原，已逐像素核对），无需下载
 
 ## 运行方式
+
+各实验入口脚本会自动切换到自身所在目录，以下命令可直接从仓库根目录执行。
 
 ```bash
 # 第 1 次作业
@@ -93,7 +96,7 @@ cd homework1-kmeans-clustering
 python CH3_kmeans_tf2.py       # TF 2.x 兼容移植版
 python CH3_kmeans_report.py    # 提交版：随机初始中心 + 空簇保护 + 评估指标
 
-# 第 4 次作业（各实验独立运行，结果图保存到各自 output/ 目录）
+# 第 2 次作业（各实验独立运行，结果图保存到各自 output/ 目录）
 cd homework4-linear-logistic-regression
 python 0-Gradient_descent/Gradient_descent.py
 python 1-Univariate_Regression/Univariate_regression.py
@@ -112,13 +115,15 @@ cd 1-Nonlinear && MPLBACKEND=Agg python Nonlinear.py
 cd ../2-Classification_Wines && python 2-Classification_Wines.py
 ```
 
-第四次作业（CNN，数据集需按各自 README 准备）：
+第四次作业（CNN，先准备数据再运行）：
 
 ```bash
 cd homework4-cnn-image-classification
+python prepare_data.py                      # 从 final-project/data 生成/复制三套实验数据（离线）
 python 1-mnist/1-mnist.py
 python 2-mnist-alt/mnist.py
-python 3-cifar/cifar10_train.py && python 3-cifar/cifar10_eval.py
+python 3-cifar/cifar10_train.py             # 默认 2000 步，检查点保存到 3-cifar/train_out/
+python 3-cifar/cifar10_eval.py              # 默认读取 3-cifar/train_out/ 并在完整测试集评估
 ```
 
 第五次作业（LSTM，数据文件随目录提供）：
@@ -148,13 +153,12 @@ python app.py
   分析与修改说明**，实测数值均来自实际运行结果。
 - 目录名由课程原始目录重命名为 ASCII 形式（如 `3-LogisticRegression-分类` →
   `3-LogisticRegression-classification`），便于跨平台克隆。
-- `tools/make_report*.py` 用于生成提交给课程的 docx 报告（脚本内个人信息以占位符代替）；
-  实际提交的作业报告已随各作业的 `report/` 目录入库，期末项目文档在
-  `final-project/report/` 与 `final-project/ppt/`。
+- 各作业的 `tools/make_report*.py` 使用占位符姓名/学号，可重新生成占位版 docx 报告，
+  输出到对应 `report/generated/` 目录；实际提交的作业报告已随各作业的 `report/` 目录入库，
+  期末项目文档在 `final-project/report/` 与 `final-project/ppt/`。
 - 课程提供的原始资料、实验要求模板、参考报告及虚拟机环境未入库；本仓库仅收录本人完成的
   代码、报告与项目成果。
-- 期末项目 `tools/` 中部分实验/文档生成脚本沿用了开发机绝对路径
-  （`D:\forcollege\bigdata\final-project`），仅用于复现原始图表；桌面程序 `app.py` 与
-  `dpguard/` 核心包不含绝对路径，可在任意目录运行。
+- 期末项目 `tools/` 中的脚本均按 `__file__` 定位项目根目录，可从任意工作目录运行；
+  `app.py` 与 `dpguard/` 核心包同样以文件位置定位 `data/` 与 `results/`。
 - 训练产物随仓库保留以便复现评估：CIFAR-10 检查点 `model.ckpt-2000`（约 8.5 MB）、
   LSTM 权重 `lstm2.weights.h5`（约 95 KB）。

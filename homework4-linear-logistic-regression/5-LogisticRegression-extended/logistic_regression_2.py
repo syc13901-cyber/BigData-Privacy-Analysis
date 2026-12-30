@@ -17,6 +17,10 @@ import matplotlib.pyplot as plt
 from scipy.optimize import minimize
 from sklearn.preprocessing import PolynomialFeatures
 
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
 pd.set_option('display.max_columns', None)
 pd.set_option('display.max_rows', 150)
 pd.set_option('display.max_seq_items', None)

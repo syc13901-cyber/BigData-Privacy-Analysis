@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
+import os
 import sys, time
-sys.path.insert(0, r'D:\forcollege\bigdata\final-project')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from dpguard import experiment as ex
 t = time.time()
-data, test = ex.load_data(r'D:\forcollege\bigdata\final-project\data\MNIST')
+data, test = ex.load_data(os.path.join(ROOT, 'data', 'MNIST'))
 print('load %.1fs' % (time.time() - t))
 for kind, eps in [('plain', None), ('early', None), ('dp', 8.0), ('dp', 2.0), ('dp', 0.5)]:
     t = time.time()

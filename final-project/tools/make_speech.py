@@ -9,7 +9,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-ROOT = r'D:\forcollege\bigdata\final-project'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'ppt', '汇报稿-8分钟.docx')
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 

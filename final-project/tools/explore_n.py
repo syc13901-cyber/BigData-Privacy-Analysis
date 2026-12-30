@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
 """探索目标模型训练集规模对攻击强度与 DP 精度的影响"""
+import os
 import sys, time
-sys.path.insert(0, r'D:\forcollege\bigdata\final-project')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 from dpguard import experiment as ex
 from dpguard.data import load_mnist, make_datasets
 
-xtr, ytr, xte, yte = load_data = load_mnist(r'D:\forcollege\bigdata\final-project\data\MNIST')
+xtr, ytr, xte, yte = load_data = load_mnist(os.path.join(ROOT, 'data', 'MNIST'))
 test = (xte, yte)
 for n in (2000, 4000, 6000):
     data = make_datasets(xtr, ytr, n_target=n, n_shadow_train=n)

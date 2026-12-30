@@ -11,7 +11,7 @@ from pptx.oxml import parse_xml
 from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
-ROOT = r'D:\forcollege\bigdata\final-project'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, 'ppt', 'assets')
 RES = os.path.join(ROOT, 'results')
 OUT = os.path.join(ROOT, 'ppt', 'DPGuard-8分钟汇报.pptx')

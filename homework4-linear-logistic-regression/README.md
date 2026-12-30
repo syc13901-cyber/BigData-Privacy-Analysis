@@ -1,4 +1,4 @@
-# 第 4 次作业：线性回归与逻辑斯特回归（2026-11-08）
+# 第 2 次作业：线性回归与逻辑斯特回归（2026-11-08）
 
 ## 实验内容
 
@@ -18,6 +18,8 @@
 
 ## 目录结构与运行
 
+脚本会自动切换到自身目录，以下命令可在任意工作目录执行。
+
 ```bash
 cd homework4-linear-logistic-regression
 python 0-Gradient_descent/Gradient_descent.py                    # NumPy 梯度下降
@@ -36,7 +38,7 @@ python 5-LogisticRegression-extended/logistic_regression_2.py    # 多项式+正
 - `*/output/`、`1-Univariate_Regression/myimages/`：实际运行输出的结果图
 - `report/第2次作业-线性回归与逻辑斯特回归-陈思妍.pdf`：提交的作业报告
 - `tools/make_report.py`：生成提交给课程的 docx 实验报告的辅助脚本
-  （脚本内姓名/学号已用占位符代替）
+  （脚本内姓名/学号已用占位符代替，输出到 `report/generated/`）
 - 实验 1 的 TF 训练日志（`logs/`）为 TensorBoard 事件文件，体积大且可再生，未入库
 
 ## 环境

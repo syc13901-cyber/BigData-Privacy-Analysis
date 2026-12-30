@@ -11,7 +11,8 @@ import cv2
 import numpy as np
 from PIL import ImageGrab
 
-sys.path.insert(0, r'D:\forcollege\bigdata\final-project')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(1)
 except Exception:
@@ -19,7 +20,7 @@ except Exception:
 
 import app as gui
 
-OUT_DIR = r'D:\forcollege\bigdata\final-project\ppt\demo'
+OUT_DIR = os.path.join(ROOT, 'ppt', 'demo')
 os.makedirs(OUT_DIR, exist_ok=True)
 RAW = os.path.join(OUT_DIR, 'demo_raw.mp4')
 EVENTS = os.path.join(OUT_DIR, 'demo_events.json')

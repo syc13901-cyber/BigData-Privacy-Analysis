@@ -11,7 +11,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-ROOT = r'D:\forcollege\bigdata\final-project'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'results')
 OUT_DIR = os.path.join(ROOT, 'report')
 os.makedirs(OUT_DIR, exist_ok=True)

@@ -9,7 +9,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 
-ROOT = r'D:\forcollege\bigdata\final-project'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'results')
 ASSETS = os.path.join(ROOT, 'ppt', 'assets')
 os.makedirs(ASSETS, exist_ok=True)

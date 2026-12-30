@@ -8,9 +8,10 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-BASE = r"D:\forcollege\bigdata\lesson6-work"
-FIXED = os.path.join(BASE, "fixed")
-OUT = r"D:\forcollege\bigdata\第4次作业-卷积神经网络图像分类.docx"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIXED = BASE
+OUT = os.path.join(BASE, "report", "generated", "第4次作业-卷积神经网络图像分类.docx")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 fig_no = [0]
 tab_no = [0]

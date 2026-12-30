@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
 """绘制系统总体架构图（白底黑字，用于项目文档）"""
+import os
+
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 plt.rcParams['font.sans-serif'] = ['Microsoft YaHei', 'SimHei']
 plt.rcParams['axes.unicode_minus'] = False
@@ -51,6 +55,6 @@ arrow(6.75, 1.9, 6.75, 2.52)
 arrow(3.15, 1.22, 2.62, 1.22)
 ax.text(8.3, 2.05, '评估结果回传界面', fontsize=6.5, color='#5A6B7B', ha='center')
 
-fig.savefig(r'D:\forcollege\bigdata\final-project\results\fig_arch.png',
+fig.savefig(os.path.join(ROOT, 'results', 'fig_arch.png'),
             bbox_inches='tight', facecolor='white')
 print('ok')

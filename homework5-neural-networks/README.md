@@ -111,7 +111,7 @@ python 0-BP/BP.py
 cd 1-Nonlinear
 MPLBACKEND=Agg python Nonlinear.py
 
-# 实验 2：Wine 分类（必须在脚本目录运行，程序用相对路径读取 data/wine.csv）
+# 实验 2：Wine 分类（脚本会自动切换到自身目录读取 data/wine.csv）
 cd ../2-Classification_Wines
 python 2-Classification_Wines.py
 ```

@@ -56,7 +56,7 @@ py -3.13 -m pip install -r requirements.txt
 双击 `run_gui.bat`，或在命令行执行：
 
 ```bat
-cd /d D:\forcollege\bigdata\final-project
+rem 在克隆后的仓库中进入 final-project 目录后执行
 py -3.13 app.py
 ```
 
@@ -75,6 +75,8 @@ py -3.13 app.py
 > 若在无图形界面的服务器上运行，只使用 `dpguard` 包和 `tools/` 下的脚本即可。
 
 ## 复现实验
+
+以下命令可在任意工作目录执行（脚本按 `__file__` 定位项目根目录）。
 
 ```bat
 rem 单次完整实验（7 组模型，约 4 分钟）

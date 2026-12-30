@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = r'D:\forcollege\bigdata\final-project'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEMO = os.path.join(ROOT, 'ppt', 'demo')
 ASSETS = os.path.join(ROOT, 'ppt', 'assets')
 RAW = os.path.join(DEMO, 'demo_raw.mp4')

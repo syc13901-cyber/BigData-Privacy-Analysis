@@ -14,20 +14,31 @@
 
 ## 目录结构与运行
 
+先准备数据（从仓库内 `final-project/data/` 离线生成/复制，无需下载）：
+
 ```bash
 cd homework4-cnn-image-classification
+python prepare_data.py
+```
 
-# 实验 1：MNIST PNG 数据集版本（需先把 mnist.rar 解压到 1-mnist/mnist/，含 train/ 与 test/）
+各实验脚本会自动切换到自身目录：
+
+```bash
+# 实验 1：MNIST PNG 数据集版本
 python 1-mnist/1-mnist.py
 
-# 实验 2：MNIST 原始 idx 数据版本（需把 4 个 idx.gz 文件放到 2-mnist-alt/MNISTdata/）
+# 实验 2：MNIST 原始 idx 数据版本
 python 2-mnist-alt/mnist.py
 
-# 实验 3：CIFAR-10 官方教程版本（首次运行自动下载 cifar-10-binary.tar.gz 到 cifar10_data/）
-python 3-cifar/cifar10_train.py     # 训练 2000 步，检查点保存到 train_out/
-python 3-cifar/cifar10_eval.py      # 完整测试集评估
+# 实验 3：CIFAR-10 官方教程版本
+python 3-cifar/cifar10_train.py     # 默认 2000 步，检查点保存到 3-cifar/train_out/
+python 3-cifar/cifar10_eval.py      # 默认读取 3-cifar/train_out/，完整测试集评估
 python 3-cifar/predict_samples.py   # 加载 train_out/model.ckpt-2000 生成预测示例图
 ```
+
+MNIST PNG 数据由 idx 图像反色（白底黑字）后写成 `1-mnist/mnist/{train,test}/<label>/<index>.png`，
+与课程提供的 PNG 数据集逐像素一致。若不运行 `prepare_data.py`，实验 3 仍会在联网时
+自动下载原始 CIFAR-10 压缩包；实验 1、2 必须先准备数据。
 
 ## 文件说明
 
@@ -37,11 +48,13 @@ python 3-cifar/predict_samples.py   # 加载 train_out/model.ckpt-2000 生成预
 - `3-cifar/train_out/`：2000 步训练后的检查点（`model.ckpt-2000`，约 8.5 MB，
   可直接用于 `cifar10_eval.py` / `predict_samples.py` 复现评估）
 - `report/第4次作业-卷积神经网络图像分类-陈思妍.docx`：提交的作业报告
+- `prepare_data.py`：从 `final-project/data/` 离线准备三套实验数据
 - `tools/make_report4.py`：生成提交给课程的 docx 实验报告辅助脚本
-  （姓名/学号已用占位符代替）
-- 数据集（MNIST PNG/idx、CIFAR-10）体积大且可公开获取，未入库
+  （姓名/学号已用占位符代替，输出到 `report/generated/`）
+- 实验数据不重复入库：`prepare_data.py` 按需生成到 `1-mnist/mnist/`、
+  `2-mnist-alt/MNISTdata/`、`3-cifar/cifar10_data/`（均已加入 `.gitignore`）
 
 ## 环境
 
-- Python 3.13 / TensorFlow 2.21 (CPU) / numpy 2.5 / scikit-image / matplotlib 3.11
+- Python 3.13 / TensorFlow 2.21 (CPU) / numpy 2.5 / scikit-image / Pillow / matplotlib 3.11
 - 无界面环境运行请加 `MPLBACKEND=Agg`

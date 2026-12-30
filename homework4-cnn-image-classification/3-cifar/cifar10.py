@@ -358,6 +358,11 @@ def maybe_download_and_extract():
   dest_directory = FLAGS.data_dir
   if not os.path.exists(dest_directory):
     os.makedirs(dest_directory)
+  # 【修改】prepare_data.py 已把 CIFAR-10 二进制文件准备好时直接返回，无需联网重新下载
+  extracted_dir = os.path.join(dest_directory, 'cifar-10-batches-bin')
+  if (os.path.exists(os.path.join(extracted_dir, 'data_batch_1.bin')) and
+      os.path.exists(os.path.join(extracted_dir, 'test_batch.bin'))):
+    return
   filename = DATA_URL.split('/')[-1]
   filepath = os.path.join(dest_directory, filename)
   if not os.path.exists(filepath):

@@ -4,6 +4,10 @@ import numpy as np
 from sklearn.utils import shuffle
 #%matplotlib inline
 import matplotlib.pyplot as plt
+
+# 统一切换到脚本所在目录，保证相对路径在任意工作目录下可用
+import os
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 trainsamples = 200
 testsamples = 60
 #Here we will represent the model, a simple imput, a hidden layer of sigmoid activation

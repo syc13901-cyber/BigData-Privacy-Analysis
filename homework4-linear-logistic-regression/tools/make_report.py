@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成《大数据分析及隐私保护》第4次作业实验报告 docx"""
+"""生成《大数据分析及隐私保护》第2次作业实验报告 docx"""
 import os
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
@@ -8,9 +8,10 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-BASE = r"D:\forcollege\bigdata\lesson4-work"
-FIXED = os.path.join(BASE, "fixed")
-OUT = r"D:\forcollege\bigdata\第4次作业-线性回归与逻辑斯特回归.docx"
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIXED = BASE
+OUT = os.path.join(BASE, "report", "generated", "第2次作业-线性回归与逻辑斯特回归.docx")
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
 
 fig_no = [0]
 tab_no = [0]
@@ -143,7 +144,7 @@ st._element.rPr.rFonts.set(qn('w:eastAsia'), '宋体')
 para(doc, '', space_after=0)
 para(doc, '四 川 大 学', size=36, align=WD_ALIGN_PARAGRAPH.CENTER, ea='黑体', space_after=4, line=1.2)
 para(doc, '网络空间安全学院', size=36, align=WD_ALIGN_PARAGRAPH.CENTER, ea='黑体', space_after=30, line=1.2)
-para(doc, '第4次作业：线性回归与逻辑斯特回归', size=20, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
+para(doc, '第2次作业：线性回归与逻辑斯特回归', size=20, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER,
      ea='黑体', space_after=2, line=1.3)
 para(doc, '的实现与结果分析', size=20, bold=True, align=WD_ALIGN_PARAGRAPH.CENTER, ea='黑体',
      space_after=48, line=1.3)
@@ -409,7 +410,7 @@ for s in ['（1）【更正】预测点统一为 (35, 85)，与注释及决策�
     para(doc, s, indent=True, space_after=2)
 
 h2(doc, '3.3 修改后的代码')
-code_block(doc, code_file(os.path.join(FIXED, '3-LogisticRegression-分类',
+code_block(doc, code_file(os.path.join(FIXED, '3-LogisticRegression-classification',
                                        'logistic_regression_example1.py')))
 
 h2(doc, '3.4 运行结果')
@@ -421,7 +422,7 @@ res.x = [-25.16131634   0.2062316    0.20147143]
 通过概率
  0.30615893687336065
 图片已保存: output/logit1_boundary.png""")
-img(doc, os.path.join(FIXED, '3-LogisticRegression-分类', 'output', 'logit1_boundary.png'), 5.2,
+img(doc, os.path.join(FIXED, '3-LogisticRegression-classification', 'output', 'logit1_boundary.png'), 5.2,
     '录取数据集的逻辑斯特回归决策边界（蓝线，红三角为预测点 (35,85)）')
 
 h2(doc, '3.5 结果分析')
@@ -457,7 +458,7 @@ for s in ['（1）【新增】固定随机种子 np.random.seed(0)，结果可�
     para(doc, s, indent=True, space_after=2)
 
 h2(doc, '4.3 修改后的代码')
-code_block(doc, code_file(os.path.join(FIXED, '4-LogisticRegression（参考）', 'LogisticRegression.py')))
+code_block(doc, code_file(os.path.join(FIXED, '4-LogisticRegression-reference', 'LogisticRegression.py')))
 
 h2(doc, '4.4 运行结果')
 code_block(doc, """训练得到 w =
@@ -474,7 +475,7 @@ code_block(doc, """训练得到 w =
 真实数据训练集准确率 = 89.00%
 考试1=35分、考试2=85分 的通过概率 = 0.3076（预测类别 0）
 图片已保存: output/handmade_logit_loss.png""")
-img(doc, os.path.join(FIXED, '4-LogisticRegression（参考）', 'output', 'handmade_logit_loss.png'),
+img(doc, os.path.join(FIXED, '4-LogisticRegression-reference', 'output', 'handmade_logit_loss.png'),
     4.8, '手写类在 data1.txt 上的损失下降曲线（J 由 0.693 降至 0.2035）')
 
 h2(doc, '4.5 结果分析')
@@ -513,7 +514,7 @@ for s in ['（1）【修改】删除 get_ipython().run_line_magic(...) 行（脚
     para(doc, s, indent=True, space_after=2)
 
 h2(doc, '5.3 修改后的代码')
-code_block(doc, code_file(os.path.join(FIXED, '5-LogisticRegression扩展（参考）',
+code_block(doc, code_file(os.path.join(FIXED, '5-LogisticRegression-extended',
                                        'logistic_regression_2.py')))
 
 h2(doc, '5.4 运行结果')
@@ -530,11 +531,11 @@ data1.txt 训练集准确率 = 89.00%
   lambda = 0       训练准确率 = 91.53%  损失 J = 0.2246
   lambda = 1       训练准确率 = 83.05%  损失 J = 0.5290
   lambda = 100     训练准确率 = 61.02%  损失 J = 0.6865""")
-img(doc, os.path.join(FIXED, '5-LogisticRegression扩展（参考）', 'output', 'logit2_boundary.png'),
+img(doc, os.path.join(FIXED, '5-LogisticRegression-extended', 'output', 'logit2_boundary.png'),
     5.2, 'data1.txt（线性可分数据）的决策边界，(45,85) 通过概率 0.7763，判为录取')
-img(doc, os.path.join(FIXED, '5-LogisticRegression扩展（参考）', 'output', 'logit2_data2.png'),
+img(doc, os.path.join(FIXED, '5-LogisticRegression-extended', 'output', 'logit2_data2.png'),
     5.2, 'data2.txt（芯片检测数据）：两类样本呈环形交错，线性不可分，需多项式特征映射')
-img(doc, os.path.join(FIXED, '5-LogisticRegression扩展（参考）', 'output', 'logit2_regularization.png'),
+img(doc, os.path.join(FIXED, '5-LogisticRegression-extended', 'output', 'logit2_regularization.png'),
     6.1, '不同正则化系数 λ 下的决策边界（6 阶多项式特征，28 维）')
 tab_no[0] += 1
 para(doc, '表3 正则化系数 λ 对模型的影响（6 阶多项式特征）', size=10.5,

@@ -4,7 +4,8 @@ import os
 import sys
 import time
 
-sys.path.insert(0, r'D:\forcollege\bigdata\final-project')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 
 import ctypes
 
@@ -16,7 +17,7 @@ except Exception:
 from PIL import ImageGrab
 import app as gui
 
-OUT = r'D:\forcollege\bigdata\final-project\results\screenshots'
+OUT = os.path.join(ROOT, 'results', 'screenshots')
 os.makedirs(OUT, exist_ok=True)
 
 
